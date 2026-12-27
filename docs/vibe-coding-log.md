@@ -210,10 +210,10 @@
 ### Bước 19 — Chuẩn bị đẩy project lên GitHub
 
 - **Ngày:** 2026-12-28
-- **Yêu cầu của mình (prompt):** Đẩy project lên GitHub với tên `playwright_ai_demoblaze`, tài khoản `khaivy218`. Repo để private.
+- **Yêu cầu của mình (prompt):** Đẩy project lên GitHub với tên `playwright_ai_demoblaze`, tài khoản `khaivy218`. Repo để public.
 - **Claude đã làm:**
   - Rà các file sẽ đẩy: không có mật khẩu, token hay tài khoản thật.
   - Thêm `.env` vào `.gitignore`.
   - Khởi tạo Git với nhánh `main`, đặt tên và email ẩn của GitHub chỉ cho repo này, không sửa cấu hình Git chung của máy. Tạo commit đầu tiên.
 - **File thay đổi:** `.gitignore` (sửa), `docs/vibe-coding-log.md` (sửa)
-- **Vấn đề / chỉnh sửa lại:** Máy không có GitHub CLI, nên mình tự tạo repo trống trên trang GitHub. Lúc ghi mục này, code chưa được đẩy lên.
+- **Vấn đề / chỉnh sửa lại:** Máy không có GitHub CLI, nên mình tự tạo repo trống trên trang GitHub. Ban đầu mình chọn private, nhưng repo tạo ra là public. Claude dừng lại hỏi trước khi đẩy, và mình quyết định để public. Code được đẩy lên nhánh `main` sau khi cập nhật mục này.

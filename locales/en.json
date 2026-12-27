@@ -1,0 +1,54 @@
+{
+  "menu": {
+    "contact": "Contact",
+    "cart": "Cart",
+    "login": "Log in",
+    "logout": "Log out",
+    "welcome": "Welcome",
+    "signUp": "Sign up"
+  },
+  "login": {
+    "title": "Log in",
+    "submit": "Log in"
+  },
+  "signUp": {
+    "title": "Sign up",
+    "username": "Username:",
+    "password": "Password:",
+    "submit": "Sign up",
+    "successMessage": "Sign up successful."
+  },
+  "contact": {
+    "title": "New message",
+    "send": "Send message",
+    "successMessage": "Thanks for the message!!"
+  },
+  "categories": {
+    "phones": "Phones",
+    "laptops": "Laptops",
+    "monitors": "Monitors"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "addedMessage": "Product added.",
+    "addedMessageAsGuest": "Product added"
+  },
+  "cart": {
+    "titleColumn": "Title",
+    "priceColumn": "Price",
+    "delete": "Delete",
+    "placeOrder": "Place Order"
+  },
+  "order": {
+    "title": "Place order",
+    "name": "Name:",
+    "country": "Country:",
+    "city": "City:",
+    "creditCard": "Credit card:",
+    "month": "Month:",
+    "year": "Year:",
+    "purchase": "Purchase",
+    "successMessage": "Thank you for your purchase!",
+    "amount": "Amount:"
+  }
+}

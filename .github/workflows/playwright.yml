@@ -1,0 +1,49 @@
+name: Playwright
+
+on:
+  # Every push only runs the type check, which touches nothing outside GitHub.
+  push:
+    branches: [main]
+  # The "Run workflow" button also runs the tests. Each run leaves accounts and orders on
+  # demoblaze that cannot be deleted, so the tests never start on their own.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  type-check:
+    name: Type check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+  test:
+    name: Tests
+    if: github.event_name == 'workflow_dispatch'
+    needs: type-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # No retries: a flaky test should show up as a failure instead of being hidden.
+      - run: npx playwright test --project=chromium-desktop --retries=0 --reporter=list,html
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

@@ -30,6 +30,12 @@ npx tsc --noEmit                                 # type check
 The tests run against the live site and leave data behind that cannot be deleted. The table shows
 what each run creates. All accounts and order details are made up.
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/playwright.yml`) type-checks the code on every push to `main`.
+The tests only run on demand: open **Actions > Playwright > Run workflow**. The HTML report is
+attached to the run as `playwright-report` for 14 days.
+
 ## Test cases
 
 | File | Scenario | Creates per run |
@@ -42,6 +48,7 @@ what each run creates. All accounts and order details are made up.
 ## Project structure
 
 ```
+├── .github/workflows/     # GitHub Actions workflow
 ├── pages/                 # Page objects: locators and actions
 ├── fixtures/              # Fixtures by purpose; tests import only from index.ts
 ├── tests/                 # Test cases

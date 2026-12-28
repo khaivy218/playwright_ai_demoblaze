@@ -64,6 +64,12 @@ Chỉ chạy trên web desktop, Chromium, viewport 1920x1080.
 - Test chạy trên trang thật. Mỗi lần chạy tc01 và tc02 tạo một tài khoản, tc01 và tc03 tạo một đơn hàng giả. Không chạy nhiều hơn cần thiết.
 - Không đưa mật khẩu hay số thẻ thật vào code.
 
+## CI (GitHub Actions)
+
+- File `.github/workflows/playwright.yml`. Mỗi lần push lên `main` chỉ kiểm tra TypeScript.
+- Test chỉ chạy khi bấm **Run workflow** trên GitHub, vì mỗi lần chạy đủ bộ tạo 2 tài khoản và 2 đơn hàng giả. Không tự chuyển sang chạy theo push hay theo lịch.
+- Không bật retry, để lỗi chập chờn không bị che.
+
 ## Lệnh thường dùng
 
 ```

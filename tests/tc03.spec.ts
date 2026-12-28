@@ -11,9 +11,6 @@ test.describe('TC03', () => {
     pickRandom,
     text,
   }) => {
-    // Long flow against the live site; the default 30 seconds leaves too little margin.
-    test.setTimeout(120_000);
-
     // Picked up front so the step names show which category this run used.
     const category = pickRandom(['phones', 'laptops', 'monitors'] as const);
     const categoryName = text.categories[category];

@@ -15,9 +15,6 @@ test.describe('TC01', () => {
     pickRandom,
     text,
   }) => {
-    // Long flow against the live site; the default 30 seconds leaves too little margin.
-    test.setTimeout(120_000);
-
     await test.step('Step 1: Create an account - "Sign up successful." popup appears', async () => {
       await signUpPage.goto();
       await signUpPage.openSignUpForm();

@@ -228,3 +228,22 @@
   - Kiểm tra trên máy: `npx tsc --noEmit` không lỗi, `package-lock.json` có đủ thư viện cho Linux. Lúc ghi mục này, workflow chưa chạy lần nào trên GitHub.
 - **File thay đổi:** `.github/workflows/playwright.yml` (tạo mới), `README.md` (sửa), `CLAUDE.md` (sửa), `docs/vibe-coding-log.md` (sửa)
 - **Vấn đề / chỉnh sửa lại:** Lỗi chập chờn của tc03 ở Cart (bước 15) có thể làm CI báo đỏ dù code không hỏng.
+
+### Bước 21 — Cập nhật config: video khi lỗi và giới hạn 120 giây
+
+- **Ngày:** 2026-12-28
+- **Yêu cầu của mình (prompt):** Cập nhật config: test lỗi thì có video, giới hạn mỗi test case là 120 giây, xóa giới hạn 120 giây riêng trong tc01.
+- **Claude đã làm:**
+  - `playwright.config.ts`: thêm `timeout: 120_000` cho mọi test và `video` ở chế độ `retain-on-failure`, kích thước 1920x1080. Test nào cũng được quay, nhưng video chỉ được giữ khi test lỗi.
+  - `tc01.spec.ts`: xóa `test.setTimeout(120_000)`.
+  - Kiểm tra `npx tsc --noEmit` không lỗi. Chạy tc01 và `test.spec.ts`: 2 passed, không giữ video nào. Chạy 1 test cố ý cho lỗi, đặt ngoài project: có video, giới hạn đúng 120 giây. Tạo 1 tài khoản thật và 1 đơn hàng giả.
+- **File thay đổi:** `playwright.config.ts` (sửa), `tests/tc01.spec.ts` (sửa), `docs/vibe-coding-log.md` (sửa)
+- **Vấn đề / chỉnh sửa lại:** `tc03.spec.ts` vẫn còn `test.setTimeout(120_000)` riêng, giờ trùng với config. Claude chưa xóa vì mình chỉ yêu cầu tc01.
+
+### Bước 22 — Xóa giới hạn riêng trong tc03 và đẩy lên GitHub
+
+- **Ngày:** 2026-12-28
+- **Yêu cầu của mình (prompt):** Xóa giới hạn 120 giây riêng trong tc03 và đẩy lên Git.
+- **Claude đã làm:** Xóa `test.setTimeout(120_000)` trong `tc03.spec.ts`, vì config đã đặt 120 giây cho mọi test. Kiểm tra `npx tsc --noEmit` không lỗi. Chạy tc03 1 lần: passed (chọn Monitors), tạo 1 đơn hàng giả. Commit và đẩy cả bước 21 và 22 lên `main`.
+- **File thay đổi:** `tests/tc03.spec.ts` (sửa), `docs/vibe-coding-log.md` (sửa)
+- **Vấn đề / chỉnh sửa lại:** Không có.
